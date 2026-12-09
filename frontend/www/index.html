@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floop App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- BACKGROUND LAYERS -->
+    <div id="app-background-layer"></div>
+    <div id="bg-overlay-tint"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app" class="app-container">
+        <!-- TOP BAR / HEADER -->
+        <header class="app-header">
+            <button id="open-drawer-btn" class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+            <h1 class="app-title">Floop</h1>
+            <button class="icon-btn action-call-btn active-call"><i class="fa-solid fa-video"></i></button>
+        </header>
+
+        <!-- MAIN CONTENT VIEWS -->
+        <main class="app-content">
+            <!-- CHATS VIEW -->
+            <section id="view-chats" class="view-section active">
+                <div class="chat-header-actions">
+                    <h2>Messages</h2>
+                    <button class="group-tool-btn"><i class="fa-solid fa-phone"></i> Audio Call</button>
+                </div>
+                <div class="chat-list">
+                    <div class="chat-item">
+                        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="chat-info">
+                            <h3>Victor</h3>
+                            <p>🔒 Message encrypted with E2EE</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS & WALLPAPER VIEW -->
+            <section id="view-settings" class="view-section">
+                <h2>Settings & Customization</h2>
+                <div class="setting-card">
+                    <h3>Background Wallpapers</h3>
+                    <div id="bg-preset-container" class="preset-grid"></div>
+                    <div class="input-group">
+                        <label for="bg-file-input">Upload Custom Wallpaper:</label>
+                        <input type="file" id="bg-file-input" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label for="tint-opacity-slider">Dark Overlay Opacity:</label>
+                        <input type="range" id="tint-opacity-slider" min="0" max="100" value="40">
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- NAVIGATION BAR -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="chats"><i class="fa-solid fa-comments"></i><span>Chats</span></button>
+            <button class="nav-btn" data-tab="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+        </nav>
+    </div>
+
+    <!-- SIDE DRAWER & BACKDROP -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="side-drawer" class="side-drawer">
+        <div class="drawer-header">
+            <h2>Floop Menu</h2>
+            <button id="close-drawer-btn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="drawer-menu">
+            <button class="drawer-item active" data-tab="chats"><i class="fa-solid fa-comments"></i> Chats</button>
+            <button class="drawer-item" data-tab="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+        </nav>
+    </aside>
+
+    <!-- LIVE AUDIO & VIDEO CALL MODAL OVERLAY -->
+    <div id="floop-call-modal" class="call-modal-overlay">
+        <div class="call-card ui-surface">
+            <div class="call-header">
+                <span id="call-status-label" class="call-status"><i class="fa-solid fa-signal"></i> Connecting Call...</span>
+                <span id="call-timer" class="call-timer">00:00</span>
+            </div>
+
+            <div class="video-viewport-container">
+                <video id="remote-video-stream" autoplay playsinline class="remote-video-feed"></video>
+                <div id="remote-avatar-fallback" class="remote-avatar-overlay">
+                    <img id="call-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Caller">
+                    <h3 id="call-user-name">Active Call</h3>
+                </div>
+
+                <div class="local-video-preview">
+                    <video id="local-video-stream" autoplay playsinline muted></video>
+                </div>
+            </div>
+
+            <div class="call-controls-bar">
+                <button id="btn-toggle-mic" class="call-btn-action" title="Mute/Unmute Mic">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button id="btn-toggle-cam" class="call-btn-action" title="Turn Camera On/Off">
+                    <i class="fa-solid fa-video"></i>
+                </button>
+                <button id="btn-end-call" class="call-btn-action btn-end-call" title="End Call">
+                    <i class="fa-solid fa-phone-slash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

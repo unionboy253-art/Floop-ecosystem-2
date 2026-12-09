@@ -1,0 +1,141 @@
+from flask import Flask, render_template_string, request, redirect
+ 
+app = Flask(__name__)
+ 
+# Mock Database to store our user settings locally while the app runs
+user_database = {
+   "username": "Your Name",
+   "phone": "+234 800 000 0000",
+   "hide_phone_on_profile": True  # Defaults to True as per your privacy request
+}
+ 
+@app.route('/')
+def signup():
+   # 5-Color Gradient Background: Yellow, Blue, Pink, Purple, Red
+   gradient_css = "background: linear-gradient(135deg, #ffeb3b 0%, #1877f2 25%, #e91e63 50%, #9c27b0 75%, #f44336 100%);"
+   
+   html_signup = f"""
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <title>Sign Up for Floop</title>
+   </head>
+   <body style="margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; {gradient_css} height: 100vh; display: flex; justify-content: center; align-items: center;">
+       
+       <div style="background: white; padding: 35px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); width: 100%; max-width: 400px; text-align: center;">
+           <h1 style="color: #222; margin: 0 0 5px 0; font-size: 42px; font-weight: 900;">Floop <span style="color: #e91e63;">&infin;</span></h1>
+           <p style="color: #666; margin-bottom: 25px; font-weight: 500;">Create your premium ultra-quality account</p>
+           
+           <form action="/register" method="POST" style="text-align: left;">
+               <label style="font-weight: bold; font-size: 13px; color: #444;">Username</label>
+               <input type="text" name="username" value="{user_database['username']}" required style="width: 94%; padding: 10px; margin: 5px 0 15px 0; border: 1px solid #ccc; border-radius: 8px;">
+               
+               <label style="font-weight: bold; font-size: 13px; color: #444;">Phone Number</label>
+               <input type="text" name="phone" value="{user_database['phone']}" required style="width: 94%; padding: 10px; margin: 5px 0 10px 0; border: 1px solid #ccc; border-radius: 8px;">
+               
+               <div style="background-color: #f9f9f9; padding: 10px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #1877f2;">
+                   <input type="checkbox" id="hide_phone" name="hide_phone" checked style="cursor: pointer;">
+                   <label for="hide_phone" style="font-size: 13px; color: #333; cursor: pointer; font-weight: 500;">
+                       Hide phone number on my main profile page (Keep visible in Messenger for calls)
+                   </label>
+               </div>
+               
+               <button type="submit" style="width: 100%; padding: 12px; background: linear-gradient(90deg, #1877f2, #e91e63); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                   Explore Floop World
+               </button>
+           </form>
+       </div>
+   </body>
+   </html>
+   """
+   return render_template_string(html_signup)
+ 
+@app.route('/register', methods=['POST'])
+def handle_registration():
+   # Capture the data from the form and save it in our mock database
+   user_database['username'] = request.form.get('username')
+   user_database['phone'] = request.form.get('phone')
+   user_database['hide_phone_on_profile'] = 'hide_phone' in request.form
+   return redirect('/profile')
+ 
+@app.route('/profile')
+def profile_page():
+   # Logic: Show or hide phone number on the profile depending on database selection
+   displayed_phone = "🔒 Hidden by User" if user_database['hide_phone_on_profile'] else user_database['phone']
+   
+   html_profile = f"""
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <title>{user_database['username']} - Floop Page</title>
+   </head>
+   <body style="font-family: 'Segoe UI', sans-serif; background-color: #fafafa; margin: 0; padding: 0;">
+       
+       <div style="background: linear-gradient(90deg, #ffeb3b, #1877f2, #e91e63, #9c27b0, #f44336); padding: 15px 30px; color: white; font-size: 28px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+           <span>Floop &infin;</span>
+           <span style="font-size: 14px; background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px;">Uncompressed Max Quality Active</span>
+       </div>
+ 
+       <div style="max-width: 800px; margin: 30px auto; padding: 20px; background: white; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+           
+           <div style="display: flex; align-items: center; padding-bottom: 30px; border-bottom: 1px solid #eee;">
+               <div style="width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(45deg, #ffeb3b, #e91e63); padding: 4px; margin-right: 40px;">
+                   <div style="width: 100%; height: 100%; background: #ccc; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 12px; font-weight: bold; color: white;">Cartoon Me Filter</div>
+               </div>
+               <div>
+                   <h2 style="margin: 0; font-size: 26px;">{user_database['username']} <span style="font-size:16px; color:#ff4336;">(Instagram Mode)</span></h2>
+                   <p style="color: #666; margin: 5px 0;"><b>Phone:</b> {displayed_phone}</p>
+                   <a href="http://127.0.0.1:5002/?user={user_database['username']}&phone={user_database['phone']}"
+                      style="background: #1877f2; color: white; text-decoration: none; padding: 8px 18px; border-radius: 6px; font-weight: bold; font-size: 14px; display: inline-block; margin-top: 10px;">
+                      Open Floop Messenger &infin;
+                   </a>
+               </div>
+           </div>
+ 
+           <div style="margin: 25px 0;">
+               <h3>Floop Status Hub (Audio, Video & Audio Backed)</h3>
+               <div style="display: flex; gap: 15px; overflow-x: auto; padding: 10px 0;">
+                   <div style="text-align: center; width: 80px; flex-shrink: 0;">
+                       <div style="width: 65px; height: 65px; border-radius: 50%; border: 3px solid #9c27b0; display: flex; justify-content: center; align-items: center; font-size: 22px; background: #f0f0f0;">🎵</div>
+                       <span style="font-size: 11px; font-weight: 600;">Music Status<br><small>(iTunes/YT)</small></span>
+                   </div>
+                   <div style="text-align: center; width: 80px; flex-shrink: 0;">
+                       <div style="width: 65px; height: 65px; border-radius: 50%; border: 3px solid #e91e63; display: flex; justify-content: center; align-items: center; font-size: 22px; background: #f0f0f0;">🎙️</div>
+                       <span style="font-size: 11px; font-weight: 600;">Voice Note</span>
+                   </div>
+                   <div style="text-align: center; width: 80px; flex-shrink: 0;">
+                       <div style="width: 65px; height: 65px; border-radius: 50%; border: 3px solid #ffeb3b; display: flex; justify-content: center; align-items: center; font-size: 22px; background: #f0f0f0;">🎨</div>
+                       <span style="font-size: 11px; font-weight: 600;">Cartoonized</span>
+                   </div>
+               </div>
+           </div>
+ 
+           <div style="background-color: #f8f9fa; padding: 20px; border-radius: 12px; margin-top: 20px;">
+               <h4 style="margin-top: 0;">Upload to your Page Feed (Uncompressed Quality Level)</h4>
+               <input type="file" style="margin-bottom: 10px;"><br>
+               
+               <label style="font-size: 12px; font-weight: bold; color: #555;">Attach Background Soundtrack Source:</label><br>
+               <select style="padding: 8px; border-radius: 6px; margin: 5px 0 15px 0; width: 100%;">
+                   <option>Local Device Storage Audio (.mp3/.wav)</option>
+                   <option>Apple iTunes Integration API Link</option>
+                   <option>Shazam Identified Soundtrack</option>
+                   <option>YouTube Music Track Database</option>
+               </select>
+               
+               <div>
+                   <span style="font-size: 13px; font-weight: bold; color: #555; display:block; margin-bottom: 5px;">Add Superhero & Expression Emojis:</span>
+                   <span style="font-size: 24px; cursor: pointer; background: white; padding: 5px; border-radius: 5px;">🦸‍♂️ 🦸‍♀️ ⚡ 🚀 🔥 😂 😎 👑</span>
+               </div>
+           </div>
+ 
+       </div>
+   </body>
+   </html>
+   """
+   return render_template_string(html_profile)
+ 
+if __name__ == '__main__':
+   app.run(port=5001, debug=True)
+ 

@@ -1,0 +1,20 @@
+name: floop_frontend
+description: A stunning, animated UI frontend for the Floop ecosystem.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # This is the special package that gives you those active emojis we talked about!
+  animated_emoji: ^3.2.1 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
